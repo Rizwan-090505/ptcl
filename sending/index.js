@@ -32,39 +32,39 @@ async function generateNoticeImage(data) {
         <meta charset="UTF-8">
         <style>
             @import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap');
-            body { font-family: 'Noto Nastaliq Urdu', serif; width: 800px; padding: 20px; background: white; margin: 0 auto; color: black; }
-            .header { display: flex; justify-content: space-between; align-items: center; border: 1px solid #ccc; padding: 10px; margin-bottom: 20px; }
+            body { font-family: 'Noto Nastaliq Urdu', serif; width: 800px; padding: 15px; background: white; margin: 0 auto; color: black; }
+            .header { display: flex; justify-content: space-between; align-items: center; border: 1px solid #ccc; padding: 8px; margin-bottom: 12px; }
             .header-text { text-align: center; flex-grow: 1; }
-            .header-text h1 { margin: 0; font-size: 28px; }
-            .header-text p { margin: 5px 0 0; font-size: 14px; }
-            .details-container { display: flex; justify-content: space-between; font-family: Arial, sans-serif; font-size: 14px; margin-bottom: 20px; direction: ltr; }
+            .header-text h1 { margin: 0; font-size: 26px; }
+            .header-text p { margin: 3px 0 0; font-size: 13px; }
+            .details-container { display: flex; justify-content: space-between; font-family: Arial, sans-serif; font-size: 14px; margin-bottom: 12px; direction: ltr; }
             .left-col, .right-col { width: 48%; }
             .data-table { width: 100%; border-collapse: collapse; }
             .data-table td { padding: 4px; border: 1px solid #000; }
             .bold { font-weight: bold; }
-            .yellow-banner { background-color: yellow; text-align: center; padding: 15px; font-size: 36px; font-weight: bold; margin: 20px 0; border: 1px solid #ccc;}
+            .yellow-banner { background-color: yellow; text-align: center; padding: 10px; font-size: 32px; font-weight: bold; margin: 10px 0; border: 1px solid #ccc;}
             .red-text { color: red; }
-            .paragraph { font-size: 16px; line-height: 2; margin-bottom: 15px; text-align: justify; }
-            .list-item { display: flex; margin-bottom: 10px; align-items: center;}
+            .paragraph { font-size: 16px; line-height: 1.8; margin-bottom: 10px; text-align: justify; }
+            .list-item { display: flex; margin-bottom: 6px; align-items: center;}
             .list-number { margin-left: 10px; font-family: Arial; }
-            .info-box { border: 1px solid #ccc; padding: 15px; background: #f9f9f9; margin-top: 20px; font-size: 14px; line-height: 1.8;}
-            .footer { margin-top: 30px; text-align: left; }
-            .footer h3 { color: red; margin-bottom: 5px; text-align: center; }
-            .footer p { margin: 2px 0; font-weight: bold;}
+            .info-box { border: 1px solid #ccc; padding: 10px; background: #f9f9f9; margin-top: 12px; font-size: 14px; line-height: 1.6;}
+            .footer { margin-top: 15px; text-align: left; }
+            .footer h3 { color: red; margin-bottom: 3px; text-align: center; }
+            .footer p { margin: 1px 0; font-weight: bold;}
             .notice-container {
   display: flex;
   justify-content: center; /* یہ دونوں چیزوں کو اسکرین کے درمیان میں رکھے گا */
   align-items: center;
   direction: ltr; /* تاکہ باکس بائیں اور تحریر دائیں جانب نظر آئے */
-  margin: 40px auto;
+  margin: 15px auto;
   font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif;
 }
 
 .yellow-banner {
   background-color: #ffcc00; /* پیلا رنگ */
   color: #000;
-  padding: 15px 30px;
-  font-size: 24px;
+  padding: 10px 20px;
+  font-size: 22px;
   font-weight: bold;
   border: 2px solid #000;
   border-radius: 8px;
@@ -72,7 +72,7 @@ async function generateNoticeImage(data) {
 }
 
 .notice-text {
-  margin-left: 20px; /* پیلے باکس اور تحریر کے درمیان فاصلہ */
+  margin-left: 15px; /* پیلے باکس اور تحریر کے درمیان فاصلہ */
   display: flex;
   flex-direction: column;
   direction: rtl; /* اردو کے لیے Right-to-Left */
@@ -80,16 +80,16 @@ async function generateNoticeImage(data) {
 }
 
 .akhri-moqa {
-  font-size: 28px;
+  font-size: 26px;
   font-weight: bold;
   text-decoration: underline; /* "آخری موقع" کے نیچے لائن */
-  color: #d32f2f; /* توجہ کے لیے گہرا سرخ (آپ چاہیں تو سیاہ #000 کر سکتے ہیں) */
+  color: #d32f2f; /* توجہ کے لیے گہرا سرخ */
 }
 
 .adaigi-text {
-  font-size: 20px;
+  font-size: 18px;
   color: #333;
-  margin-top: 5px; /* دونوں لائنوں کے درمیان تھوڑا سا فاصلہ */
+  margin-top: 3px; /* دونوں لائنوں کے درمیان تھوڑا سا فاصلہ */
 }                
 </style>
     </head>
@@ -120,10 +120,8 @@ async function generateNoticeImage(data) {
         </div>
 
         <div class="notice-container">
-  <!-- Yellow Box -->
-  <div class="yellow-banner">آخری نوٹس</div>
+  <div class="yellow-banner">ڈیفالٹر نوٹس</div>
   
-  <!-- Text to the right -->
   <div class="notice-text">
     <div class="akhri-moqa">آخری موقع</div>
     <div class="adaigi-text">نوٹس برائے ادائیگی</div>
@@ -135,7 +133,7 @@ async function generateNoticeImage(data) {
             ادا نہیں ہوئے اور آپ کا ٹیلیفون عدم ادائیگی کی وجہ سے مستقل بند ہوچکا ہے
         </div>
 
-        <div style="font-size: 32px; color: red; font-weight: bold; text-align: right; margin-bottom: 10px;">لہذا</div>
+        <div style="font-size: 28px; color: red; font-weight: bold; text-align: right; margin-bottom: 5px;">لہذا</div>
 
         <div class="list-item paragraph">
             <div class="list-number">-1</div>
@@ -153,17 +151,15 @@ async function generateNoticeImage(data) {
         </div>
 
         <div class="info-box">
-            <div style="text-align: right; color: red; font-weight: bold; font-size: 20px; float: right; margin-left: 10px;">نوٹ</div>
+            <div style="text-align: right; color: red; font-weight: bold; font-size: 18px; float: right; margin-left: 10px;">نوٹ</div>
             <div>یہ نوٹس درج ذیل برانچوں میں ادا کریں۔</div>
-            <div style="font-family: Arial; direction: ltr; text-align: left; margin: 10px 0;">
+            <div style="font-family: Arial; direction: ltr; text-align: left; margin: 5px 0;">
                 1- Joint Shop Ufone/PTCL. PCPM Machines, UPTCL App/Mobile App, Online PTCL Bill/Web Payment through Debit & Credit Card, U-Bank/U-Paisa, Jazzcash, Easypaisa,
             </div>
-            <div>2- یہ بل تمام بینکوں کی تمام آن لائن برانچوں میں بل میں دی گئی <span class="bold">اکاؤنٹ آئی ڈی</span> کے ساتھ ادا کیا جا سکتا ہے۔</div>
-            <div>3- مسلم کمرشل بینک اکاؤنٹ 658401000466 -0442 پی ٹی سی ایل ٹی بی ڈی مین کنکشن</div>
-            <div>4- بل کی ادائیگی کے بعد موڈم ڈیوائس ADSL, VDSL, IPTV, GPON دفتر ہذا میں جمع کروائیں</div>
-            <div>5- بل کی ادائیگی کے بعد سروس کی بحالی کے لیے whatsapp# ${data.inspector_number} پر رابطہ کریں۔</div>
+            <div>2- بل کی ادائیگی کے بعد موڈم ڈیوائس ADSL, VDSL, IPTV, GPON دفتر ہذا میں جمع کروائیں</div>
+            <div>3- بل کی ادائیگی کے بعد سروس کی بحالی کے لیے whatsapp# ${data.inspector_number} پر رابطہ کریں۔</div>
             
-            <div style="font-family: Arial; margin-top: 15px; border: 1px solid #000; display: inline-block; padding: 5px;">
+            <div style="font-family: Arial; margin-top: 10px; border: 1px solid #000; display: inline-block; padding: 5px;">
                 <span class="bold">Account ID:</span> <span style="text-decoration: underline;">${data.ac_id || ''}</span>
             </div>
         </div>
